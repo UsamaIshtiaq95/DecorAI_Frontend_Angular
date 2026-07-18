@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DecorAI Frontend (Demo)</title>
+  </head>
+  <body>
+    <h1>DecorAI - Demo Frontend</h1>
+    <form id="uploadForm">
+      <label>Choose room photo: <input type="file" name="file" id="file" accept="image/*" /></label><br />
+      <label>Style: <select id="style"><option value="modern">Modern</option><option value="scandinavian">Scandinavian</option><option value="boho">Boho</option></select></label><br />
+      <button type="submit">Generate Design</button>
+    </form>
+    <h2 id="status"></h2>
+    <div id="suggestions"></div>
+
+    <script src="main.js"></script>
+  </body>
+</html>

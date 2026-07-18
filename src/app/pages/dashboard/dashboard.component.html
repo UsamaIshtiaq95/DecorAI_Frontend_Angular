@@ -1,0 +1,49 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <div>
+      <h1>My Rooms</h1>
+      <p class="subtitle">Manage your interior design projects</p>
+    </div>
+    <button class="btn-primary" (click)="newRoom()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      New Design
+    </button>
+  </div>
+
+  <div class="error" *ngIf="error">{{ error }}</div>
+
+  <div class="loading" *ngIf="loading">
+    <div class="spinner"></div>
+    <span>Loading rooms...</span>
+  </div>
+
+  <div class="room-grid" *ngIf="!loading && rooms.length > 0">
+    <div class="room-card" *ngFor="let room of rooms" (click)="viewRoom(room.roomId)">
+      <div class="card-top">
+        <span class="room-type-icon">{{ getRoomTypeIcon(room.roomType) }}</span>
+        <button class="btn-delete" (click)="deleteRoom(room.roomId, $event)" title="Delete room">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div>
+      <h3>{{ room.roomName }}</h3>
+      <div class="card-badges">
+        <span class="badge-type">{{ getRoomTypeLabel(room.roomType) }}</span>
+        <span class="badge-ceiling" *ngIf="room.ceilingType">{{ room.ceilingType }}</span>
+      </div>
+      <div class="card-dims">{{ room.length }} &times; {{ room.width }} &times; {{ room.height }} {{ room.unit }}</div>
+      <div class="card-footer">
+        <span class="chat-badge">{{ chatCounts[room.roomId] || 0 }} chat{{ chatCounts[room.roomId] !== 1 ? 's' : '' }}</span>
+        <span class="card-date">{{ room.createdAt | date:'mediumDate' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && rooms.length === 0">
+    <div class="empty-icon">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <h2>No rooms yet</h2>
+    <p>Create your first room to start designing with AI</p>
+    <button class="btn-primary" (click)="newRoom()">Create Your First Room</button>
+  </div>
+</div>
